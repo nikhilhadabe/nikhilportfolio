@@ -5,6 +5,7 @@ import skillsData from "@/data/skills.json";
 import resumeData from "@/data/resume.json";
 import settingsData from "@/data/settings.json";
 import blogData from "@/data/blog.json";
+import { getDb, getListOrSeed, getSingletonOrSeed } from "@/lib/mongo";
 
 const schema = buildSchema(`
   type Project {
@@ -201,28 +202,47 @@ async function generateGroundedReply(query: string): Promise<string> {
 }
 
 const rootValue = {
-  projects: () => projectsData,
-  project: ({ id }: { id: string }) =>
-    (projectsData as any[]).find((p) => p.id === id) || null,
-  blogPosts: () => blogData,
-  blogPost: ({ slug }: { slug: string }) =>
-    (blogData as any[]).find((b) => b.slug === slug) || null,
+  projects: () => getListOrSeed("cms_projects", projectsData as any[]),
+  project: async ({ id }: { id: string }) => {
+    const list = await getListOrSeed("cms_projects", projectsData as any[]);
+    return list.find((p) => p.id === id) || null;
+  },
+  blogPosts: () => getListOrSeed("cms_blogs", blogData as any[]),
+  blogPost: async ({ slug }: { slug: string }) => {
+    const list = await getListOrSeed("cms_blogs", blogData as any[]);
+    return list.find((b) => b.slug === slug) || null;
+  },
   experiences: () => EXPERIENCES,
-  settings: () => settingsData,
-  resume: () => ({
-    ...resumeData,
-    skills: (skillsData as any[]).filter((s) => s.showOnResume !== false),
-  }),
-  skills: () => skillsData,
+  settings: () => getSingletonOrSeed("cms_singletons", "settings", settingsData as any),
+  resume: async () => {
+    const [resume, skills, projects] = await Promise.all([
+      getSingletonOrSeed("cms_singletons", "resume", resumeData as any),
+      getListOrSeed("cms_skills", skillsData as any[]),
+      getListOrSeed("cms_projects", projectsData as any[]),
+    ]);
+    return {
+      ...resume,
+      skills: skills.filter((s: any) => s.showOnResume !== false),
+      projects: projects.length > 0 ? projects : (resume.projects || []),
+    };
+  },
+  skills: () => getListOrSeed("cms_skills", skillsData as any[]),
   chatHistory: () => [],
-  sendMessage: ({ name, email, message }: { name: string; email: string; message: string }) => ({
-    id: Date.now().toString(),
-    name,
-    email,
-    message,
-    status: "Received",
-    createdAt: new Date().toISOString(),
-  }),
+  sendMessage: async ({ name, email, message }: { name: string; email: string; message: string }) => {
+    const item = {
+      id: Date.now().toString(),
+      name,
+      email,
+      message,
+      status: "Unread",
+      createdAt: new Date().toISOString(),
+    };
+    const db = await getDb();
+    if (db) {
+      await db.collection("cms_contact_messages").insertOne({ ...item });
+    }
+    return item;
+  },
   askAI: async ({ query }: { query: string }) => generateGroundedReply(query),
 };
 

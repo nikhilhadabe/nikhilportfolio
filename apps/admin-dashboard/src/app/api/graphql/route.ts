@@ -7,6 +7,7 @@ import settingsData from "@/data/settings.json";
 import blogData from "@/data/blog.json";
 import themeData from "@/data/theme.json";
 import contactMessagesData from "@/data/contact_messages.json";
+import { getDb, getListOrSeed, getSingletonOrSeed, upsertSingleton } from "@/lib/mongo";
 
 const schema = buildSchema(`
   scalar JSON
@@ -227,26 +228,30 @@ const schema = buildSchema(`
   }
 `);
 
-let projectsStore: any[] = [...(projectsData as any[])];
-let blogsStore: any[] = [...(blogData as any[])];
-let skillsStore: any[] = [...(skillsData as any[])];
-let messagesStore: any[] = [...(contactMessagesData as any[])];
-let resumeStore: any = { ...resumeData };
-let settingsStore: any = { ...settingsData };
-let themeStore: any = { ...themeData };
-
 const rootValue = {
-  projects: () => projectsStore,
-  blogPosts: () => blogsStore,
-  settings: () => settingsStore,
-  getTheme: () => themeStore,
-  skills: () => skillsStore,
-  contactMessages: () =>
-    messagesStore.filter((m) => m && typeof m.name === "string" && typeof m.message === "string"),
-  resume: () => ({
-    ...resumeStore,
-    skills: skillsStore.filter((s) => s.showOnResume !== false),
-  }),
+  projects: () => getListOrSeed("cms_projects", projectsData as any[]),
+  blogPosts: () => getListOrSeed("cms_blogs", blogData as any[]),
+  settings: () => getSingletonOrSeed("cms_singletons", "settings", settingsData as any),
+  getTheme: () => getSingletonOrSeed("cms_singletons", "theme", themeData as any),
+  skills: () => getListOrSeed("cms_skills", skillsData as any[]),
+  contactMessages: async () => {
+    const msgs = await getListOrSeed("cms_contact_messages", contactMessagesData as any[]);
+    return msgs
+      .filter((m) => m && typeof m.name === "string" && typeof m.message === "string")
+      .sort((a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime());
+  },
+  resume: async () => {
+    const [resume, skills, projects] = await Promise.all([
+      getSingletonOrSeed("cms_singletons", "resume", resumeData as any),
+      getListOrSeed("cms_skills", skillsData as any[]),
+      getListOrSeed("cms_projects", projectsData as any[]),
+    ]);
+    return {
+      ...resume,
+      skills: skills.filter((s: any) => s.showOnResume !== false),
+      projects: projects.length > 0 ? projects : (resume.projects || []),
+    };
+  },
   login: ({ email, password }: { email: string; password: string }) => {
     const adminEmail = process.env.ADMIN_EMAIL || "admin@yourexample.com";
     const adminPassword = process.env.ADMIN_PASSWORD || "securepassword123";
@@ -256,55 +261,65 @@ const rootValue = {
     throw new Error("Invalid credentials");
   },
   optimizeResume: ({ experience }: { experience: string }) => experience,
-  updateSettings: (args: any) => {
-    settingsStore = { ...settingsStore, ...args };
-    return settingsStore;
-  },
-  updateTheme: ({ tokens }: { tokens: any }) => {
-    themeStore = {
-      ...themeStore,
-      tokens: { ...(themeStore.tokens || {}), ...tokens },
-      updatedAt: new Date().toISOString(),
-    };
-    return themeStore;
-  },
-  resetTheme: () => {
-    themeStore = { ...themeData, updatedAt: new Date().toISOString() };
-    return themeStore;
-  },
-  createSkill: (args: any) => {
+  updateSettings: (args: any) =>
+    upsertSingleton("cms_singletons", "settings", args, settingsData as any),
+  updateTheme: ({ tokens }: { tokens: any }) =>
+    upsertSingleton(
+      "cms_singletons",
+      "theme",
+      { tokens, updatedAt: new Date().toISOString() },
+      themeData as any
+    ),
+  resetTheme: () =>
+    upsertSingleton(
+      "cms_singletons",
+      "theme",
+      { ...(themeData as any), updatedAt: new Date().toISOString() },
+      themeData as any
+    ),
+  createSkill: async (args: any) => {
+    const existing = await getListOrSeed("cms_skills", skillsData as any[]);
     const item = {
       id: Date.now().toString(),
       isVisible: true,
       showOnPortfolio: true,
       showOnResume: true,
-      order: skillsStore.length + 1,
+      order: existing.length + 1,
       ...args,
     };
-    skillsStore = [...skillsStore, item];
+    const db = await getDb();
+    if (db) await db.collection("cms_skills").insertOne({ ...item });
     return item;
   },
-  updateSkill: ({ id, ...rest }: any) => {
-    skillsStore = skillsStore.map((s) => (s.id === id ? { ...s, ...rest } : s));
-    return skillsStore.find((s) => s.id === id);
+  updateSkill: async ({ id, ...rest }: any) => {
+    await getListOrSeed("cms_skills", skillsData as any[]);
+    const db = await getDb();
+    if (db) {
+      await db.collection("cms_skills").updateOne({ id }, { $set: rest });
+      return db.collection("cms_skills").findOne({ id }, { projection: { _id: 0 } });
+    }
+    return { id, ...rest };
   },
-  deleteSkill: ({ id }: { id: string }) => {
-    skillsStore = skillsStore.filter((s) => s.id !== id);
+  deleteSkill: async ({ id }: { id: string }) => {
+    await getListOrSeed("cms_skills", skillsData as any[]);
+    const db = await getDb();
+    if (db) await db.collection("cms_skills").deleteOne({ id });
     return true;
   },
-  updateResume: (args: any) => {
-    resumeStore = {
-      ...resumeStore,
-      objective: args.objective ?? resumeStore.objective,
-      educationTitle: args.educationTitle ?? resumeStore.educationTitle,
-      experienceTitle: args.experienceTitle ?? resumeStore.experienceTitle,
-      skillsTitle: args.skillsTitle ?? resumeStore.skillsTitle,
-      education: args.education ? args.education.map((s: string) => JSON.parse(s)) : resumeStore.education,
-      experience: args.experience ? args.experience.map((s: string) => JSON.parse(s)) : resumeStore.experience,
-    };
-    return { ...resumeStore, skills: skillsStore.filter((s) => s.showOnResume !== false) };
+  updateResume: async (args: any) => {
+    const patch: any = {};
+    if (args.objective !== undefined) patch.objective = args.objective;
+    if (args.educationTitle !== undefined) patch.educationTitle = args.educationTitle;
+    if (args.experienceTitle !== undefined) patch.experienceTitle = args.experienceTitle;
+    if (args.skillsTitle !== undefined) patch.skillsTitle = args.skillsTitle;
+    if (args.education) patch.education = args.education.map((s: string) => JSON.parse(s));
+    if (args.experience) patch.experience = args.experience.map((s: string) => JSON.parse(s));
+    const updated = await upsertSingleton("cms_singletons", "resume", patch, resumeData as any);
+    const skills = await getListOrSeed("cms_skills", skillsData as any[]);
+    return { ...updated, skills: skills.filter((s: any) => s.showOnResume !== false) };
   },
-  createProject: (args: any) => {
+  createProject: async (args: any) => {
+    await getListOrSeed("cms_projects", projectsData as any[]);
     const item = {
       id: Date.now().toString(),
       ...args,
@@ -312,18 +327,27 @@ const rootValue = {
       isFeatured: Boolean(args.isFeatured),
       createdAt: new Date().toISOString(),
     };
-    projectsStore = [item, ...projectsStore];
+    const db = await getDb();
+    if (db) await db.collection("cms_projects").insertOne({ ...item });
     return item;
   },
-  updateProject: ({ id, ...rest }: any) => {
-    projectsStore = projectsStore.map((p) => (p.id === id ? { ...p, ...rest } : p));
-    return projectsStore.find((p) => p.id === id);
+  updateProject: async ({ id, ...rest }: any) => {
+    await getListOrSeed("cms_projects", projectsData as any[]);
+    const db = await getDb();
+    if (db) {
+      await db.collection("cms_projects").updateOne({ id }, { $set: rest });
+      return db.collection("cms_projects").findOne({ id }, { projection: { _id: 0 } });
+    }
+    return { id, ...rest };
   },
-  deleteProject: ({ id }: { id: string }) => {
-    projectsStore = projectsStore.filter((p) => p.id !== id);
+  deleteProject: async ({ id }: { id: string }) => {
+    await getListOrSeed("cms_projects", projectsData as any[]);
+    const db = await getDb();
+    if (db) await db.collection("cms_projects").deleteOne({ id });
     return true;
   },
-  createBlogPost: (args: any) => {
+  createBlogPost: async (args: any) => {
+    await getListOrSeed("cms_blogs", blogData as any[]);
     const item = {
       id: Date.now().toString(),
       slug: args.title.toLowerCase().replace(/[^a-z0-9]+/g, "-"),
@@ -331,23 +355,38 @@ const rootValue = {
       publishedAt: new Date().toISOString(),
       ...args,
     };
-    blogsStore = [item, ...blogsStore];
+    const db = await getDb();
+    if (db) await db.collection("cms_blogs").insertOne({ ...item });
     return item;
   },
-  updateBlogPost: ({ id, ...rest }: any) => {
-    blogsStore = blogsStore.map((b) => (b.id === id ? { ...b, ...rest } : b));
-    return blogsStore.find((b) => b.id === id);
+  updateBlogPost: async ({ id, ...rest }: any) => {
+    await getListOrSeed("cms_blogs", blogData as any[]);
+    const db = await getDb();
+    if (db) {
+      await db.collection("cms_blogs").updateOne({ id }, { $set: rest });
+      return db.collection("cms_blogs").findOne({ id }, { projection: { _id: 0 } });
+    }
+    return { id, ...rest };
   },
-  deleteBlogPost: ({ id }: { id: string }) => {
-    blogsStore = blogsStore.filter((b) => b.id !== id);
+  deleteBlogPost: async ({ id }: { id: string }) => {
+    await getListOrSeed("cms_blogs", blogData as any[]);
+    const db = await getDb();
+    if (db) await db.collection("cms_blogs").deleteOne({ id });
     return true;
   },
-  markMessageAsRead: ({ id }: { id: string }) => {
-    messagesStore = messagesStore.map((m) => (m.id === id ? { ...m, status: "Read" } : m));
-    return messagesStore.find((m) => m.id === id);
+  markMessageAsRead: async ({ id }: { id: string }) => {
+    await getListOrSeed("cms_contact_messages", contactMessagesData as any[]);
+    const db = await getDb();
+    if (db) {
+      await db.collection("cms_contact_messages").updateOne({ id }, { $set: { status: "Read" } });
+      return db.collection("cms_contact_messages").findOne({ id }, { projection: { _id: 0 } });
+    }
+    return { id, status: "Read" };
   },
-  deleteMessage: ({ id }: { id: string }) => {
-    messagesStore = messagesStore.filter((m) => m.id !== id);
+  deleteMessage: async ({ id }: { id: string }) => {
+    await getListOrSeed("cms_contact_messages", contactMessagesData as any[]);
+    const db = await getDb();
+    if (db) await db.collection("cms_contact_messages").deleteOne({ id });
     return true;
   },
 };
