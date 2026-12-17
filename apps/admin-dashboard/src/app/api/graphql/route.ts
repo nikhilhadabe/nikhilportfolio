@@ -5,9 +5,12 @@ import skillsData from "@/data/skills.json";
 import resumeData from "@/data/resume.json";
 import settingsData from "@/data/settings.json";
 import blogData from "@/data/blog.json";
+import themeData from "@/data/theme.json";
 import contactMessagesData from "@/data/contact_messages.json";
 
 const schema = buildSchema(`
+  scalar JSON
+
   type Project {
     id: ID!
     title: String!
@@ -101,10 +104,18 @@ const schema = buildSchema(`
     aboutMeImages: [String!]
   }
 
+  type Theme {
+    name: String!
+    mode: String!
+    tokens: JSON!
+    updatedAt: String!
+  }
+
   type Query {
     projects: [Project!]!
     blogPosts: [BlogPost!]!
     settings: Settings!
+    getTheme: Theme!
     resume: Resume!
     skills: [Skill!]!
     contactMessages: [ContactMessage!]!
@@ -113,14 +124,53 @@ const schema = buildSchema(`
   type Mutation {
     login(email: String!, password: String!): String!
     optimizeResume(experience: String!): String!
+    updateSettings(
+      brandColorPrimary: String
+      brandColorSecondary: String
+      brandColorAccent: String
+      brandColorSurface: String
+      adminName: String
+      adminBio: String
+      profileImage: String
+      githubUrl: String
+      linkedinUrl: String
+      twitterUrl: String
+      instagramUrl: String
+      facebookUrl: String
+      aboutMeImages: [String!]
+    ): Settings!
+    updateTheme(tokens: JSON!): Theme!
+    resetTheme: Theme!
+    createSkill(
+      name: String!
+      level: Int!
+      category: String!
+      icon: String
+      isVisible: Boolean
+      showOnPortfolio: Boolean
+      showOnResume: Boolean
+      order: Int
+    ): Skill!
+    updateSkill(
+      id: ID!
+      name: String
+      level: Int
+      category: String
+      icon: String
+      isVisible: Boolean
+      showOnPortfolio: Boolean
+      showOnResume: Boolean
+      order: Int
+    ): Skill!
+    deleteSkill(id: ID!): Boolean!
     updateResume(
       objective: String
       educationTitle: String
       experienceTitle: String
       skillsTitle: String
-      education: [String!]
-      skills: [String!]
-      experience: [String!]
+      education: [String]
+      skills: [String]
+      experience: [String]
     ): Resume!
     createProject(
       title: String!
@@ -182,11 +232,14 @@ let blogsStore: any[] = [...(blogData as any[])];
 let skillsStore: any[] = [...(skillsData as any[])];
 let messagesStore: any[] = [...(contactMessagesData as any[])];
 let resumeStore: any = { ...resumeData };
+let settingsStore: any = { ...settingsData };
+let themeStore: any = { ...themeData };
 
 const rootValue = {
   projects: () => projectsStore,
   blogPosts: () => blogsStore,
-  settings: () => settingsData,
+  settings: () => settingsStore,
+  getTheme: () => themeStore,
   skills: () => skillsStore,
   contactMessages: () =>
     messagesStore.filter((m) => m && typeof m.name === "string" && typeof m.message === "string"),
@@ -203,6 +256,42 @@ const rootValue = {
     throw new Error("Invalid credentials");
   },
   optimizeResume: ({ experience }: { experience: string }) => experience,
+  updateSettings: (args: any) => {
+    settingsStore = { ...settingsStore, ...args };
+    return settingsStore;
+  },
+  updateTheme: ({ tokens }: { tokens: any }) => {
+    themeStore = {
+      ...themeStore,
+      tokens: { ...(themeStore.tokens || {}), ...tokens },
+      updatedAt: new Date().toISOString(),
+    };
+    return themeStore;
+  },
+  resetTheme: () => {
+    themeStore = { ...themeData, updatedAt: new Date().toISOString() };
+    return themeStore;
+  },
+  createSkill: (args: any) => {
+    const item = {
+      id: Date.now().toString(),
+      isVisible: true,
+      showOnPortfolio: true,
+      showOnResume: true,
+      order: skillsStore.length + 1,
+      ...args,
+    };
+    skillsStore = [...skillsStore, item];
+    return item;
+  },
+  updateSkill: ({ id, ...rest }: any) => {
+    skillsStore = skillsStore.map((s) => (s.id === id ? { ...s, ...rest } : s));
+    return skillsStore.find((s) => s.id === id);
+  },
+  deleteSkill: ({ id }: { id: string }) => {
+    skillsStore = skillsStore.filter((s) => s.id !== id);
+    return true;
+  },
   updateResume: (args: any) => {
     resumeStore = {
       ...resumeStore,
