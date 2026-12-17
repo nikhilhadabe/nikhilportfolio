@@ -1,0 +1,18 @@
+FROM node:20-alpine
+WORKDIR /app
+
+# Copy root configurations
+COPY package.json package-lock.json ./
+COPY shared ./shared
+
+# Copy specific workspace
+COPY apps/frontend ./apps/frontend
+COPY services/data-access ./services/data-access
+
+RUN npm install --legacy-peer-deps
+
+WORKDIR /app/apps/frontend
+RUN npm run build
+
+EXPOSE 3000
+CMD ["npm", "start"]

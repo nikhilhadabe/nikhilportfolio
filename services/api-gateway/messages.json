@@ -1,0 +1,82 @@
+[
+  {
+    "id": "cwva6yiqg",
+    "createdAt": "2026-03-31T10:01:32.967Z",
+    "senderName": "Visitor",
+    "senderEmail": "anonymous@visitor.io",
+    "text": "hi",
+    "aiResponse": "Neural link established. Greetings! I am the AI interface for NIKHIL HADBE. I can tell you about my creator's projects, skills, and professional journey. What would you like to know? "
+  },
+  {
+    "id": "eeb2qb2ul",
+    "createdAt": "2026-03-31T10:01:45.424Z",
+    "senderName": "Visitor",
+    "senderEmail": "anonymous@visitor.io",
+    "text": "yes",
+    "aiResponse": "That's an interesting query. While my neural processors are currently in optimization mode, I can definitely tell you all about NIKHIL HADBE's projects, skills, or professional experience. What should we explore first? "
+  },
+  {
+    "id": "esj3ntqun",
+    "createdAt": "2026-03-31T10:15:02.360Z",
+    "senderName": "Visitor",
+    "senderEmail": "anonymous@visitor.io",
+    "text": "hi",
+    "aiResponse": "Greetings. I am the NIKHIL-AI Core. I'm synchronized with my creator's professional history and technical expertise. How can I provide value to your inquiry today? "
+  },
+  {
+    "id": "k1n5jaqze",
+    "createdAt": "2026-03-31T10:15:27.262Z",
+    "senderName": "Visitor",
+    "senderEmail": "anonymous@visitor.io",
+    "text": "tell me about ur skills",
+    "aiResponse": "My technical arsenal is broad yet focused. I specialize in Next.js, Node.js, MongoDB, TypeScript, GraphQL, Three.js, along with deep expertise in modern architectural patterns. I build for scale and elegance. "
+  },
+  {
+    "id": "z24mwgfsx",
+    "createdAt": "2026-03-31T10:19:23.760Z",
+    "senderName": "Visitor",
+    "senderEmail": "anonymous@visitor.io",
+    "text": "hi",
+    "aiResponse": "Greetings. I am the NIKHIL-AI Core. I'm synchronized with my creator's professional history and technical expertise. How can I provide value to your inquiry today? "
+  },
+  {
+    "id": "om1f89pmk",
+    "createdAt": "2026-03-31T10:19:35.143Z",
+    "senderName": "Visitor",
+    "senderEmail": "anonymous@visitor.io",
+    "text": "tell me ur skills",
+    "aiResponse": "My technical arsenal is broad yet focused. I specialize in Next.js, Node.js, MongoDB, TypeScript, GraphQL, Three.js, along with deep expertise in modern architectural patterns. I build for scale and elegance. "
+  },
+  {
+    "id": "iks3imqmy",
+    "createdAt": "2026-03-31T10:20:32.405Z",
+    "senderName": "Visitor",
+    "senderEmail": "anonymous@visitor.io",
+    "text": "hi",
+    "aiResponse": "Greetings. I am the NIKHIL-AI Core. I'm synchronized with my creator's professional history and technical expertise. How can I provide value to your inquiry today? "
+  },
+  {
+    "id": "rk7zui3k8",
+    "createdAt": "2026-03-31T10:20:42.726Z",
+    "senderName": "Visitor",
+    "senderEmail": "anonymous@visitor.io",
+    "text": "tell me ur skills",
+    "aiResponse": "My technical arsenal is broad yet focused. I specialize in Next.js, Node.js, MongoDB, TypeScript, GraphQL, Three.js, along with deep expertise in modern architectural patterns. I build for scale and elegance. "
+  },
+  {
+    "id": "can04oio3",
+    "createdAt": "2026-03-31T10:22:25.120Z",
+    "senderName": "Visitor",
+    "senderEmail": "anonymous@visitor.io",
+    "text": "hi",
+    "aiResponse": "Hi there! I'm NIKHIL HADBE's AI assistant. I can tell you about his projects, skills, or anything else you're curious about. How can I help you today? "
+  },
+  {
+    "id": "xeawxfqae",
+    "createdAt": "2026-03-31T10:22:39.262Z",
+    "senderName": "Visitor",
+    "senderEmail": "anonymous@visitor.io",
+    "text": "tell me ur skills",
+    "aiResponse": "I work with tools like Next.js, Node.js, MongoDB, TypeScript, GraphQL, Three.js. Basically, I build everything from the part you see on your screen to the part that saves your data. "
+  }
+]

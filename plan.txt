@@ -1,0 +1,39 @@
+UI Integration & Bug Resolution Checklist
+I have thoroughly reviewed all 15 screenshots you uploaded comparing the Frontend UI with the Admin Panel UI. You are completely right—there are several major disconnects where the management data falls short of actually displaying on the frontend.
+
+Here is the exact checklist of issues I discovered by comparing your screenshots.
+
+Identified Disconnects (The Gaps)
+WARNING
+
+The overriding issue is that the Frontend GraphQL Queries are either missing fields or falling back to hardcoded mock data, causing the live Admin data to be ignored.
+
+1. 📁 Recent Projects Sync Failure
+Admin State: Shows 2 Active Projects ("E2E TEST", "TEST PROJECT").
+Frontend State: Shows "0 TOTAL PROJECTS" and a completely empty section.
+Root Cause: The GET_HOME_DATA query on the frontend is likely missing the projects request, so it falls back to an empty array.
+2. 📝 Blog Posts Sync Failure
+Admin State: Shows 1 Published Post ("E2E TEST POST 2").
+Frontend State: Shows empty space under "ARTICLES & CASE STUDIES".
+Root Cause: Similar to projects, the blogPosts data is not being fetched or mapped correctly on the homepage frontend.
+3. ⚡ Skills "Ghosting" & Missing Icons
+Admin State: "NO SKILLS FOUND. START ADDING YOUR ARSENAL!"
+Frontend State: Renders 8 skill grid items (Next_js, Graphql, Three_js, etc.) without icons.
+Root Cause: The frontend template has a fallback array or hardcoded array for skills that it iterates over when the database returns 0 skills, rather than showing a proper empty state.
+4. 👤 Avatar / Profile Image Disconnect
+Admin State: The Profile Settings page has an uploaded "Profile Image" (...download.jpeg).
+Frontend State: The "Identity & Vision" section displays "SYSTEM AVATAR PENDING" with a placeholder gradient box.
+Root Cause: The frontend is not reading the avatarUrl or profileImage from the settings GraphQL schema.
+5. 📄 Resume Builder Objective Missing
+Admin State: The WYSIWYG editor has blank placeholder text "Write your professional objective here..." instead of the actual objective text.
+Root Cause: The ResumePreview admin component isn't properly extracting the objective string from the global resume data context.
+Proposed Implementation Plan
+To fix these without breaking any other features, I will:
+
+Fix app/page.tsx GraphQL Query: Update GET_HOME_DATA to successfully fetch projects { id title category status } and blogPosts { id title status date }.
+Update Frontend Avatar: Pull the profileImage from the Settings data and inject it into the SYSTEM AVATAR PENDING frame.
+Clean Up Skills Grid Fallback: Remove the hardcoded 8-skill fallback logic from the frontend so it purely reflects your actual Admin data.
+Fix Resume WYSIWYG Editor: Hydrate the resume objective from the backend rather than showing empty placeholder text.
+User Review Required
+Does this checklist accurately represent the issues you want me to solve based on your screenshots? Once you approve this checklist, I will immediately begin executing the fixes so the frontend perfectly mirrors your admin panel.
+

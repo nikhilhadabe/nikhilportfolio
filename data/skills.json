@@ -1,0 +1,14 @@
+[
+  { "id": "1", "name": "LLMs & RAG", "level": 92, "category": "Generative AI", "icon": "", "isVisible": true, "showOnPortfolio": true, "showOnResume": true, "order": 1 },
+  { "id": "2", "name": "Prompt Engineering", "level": 95, "category": "Generative AI", "icon": "", "isVisible": true, "showOnPortfolio": true, "showOnResume": true, "order": 2 },
+  { "id": "3", "name": "YOLO & ONNX Runtime", "level": 90, "category": "Computer Vision & AI", "icon": "", "isVisible": true, "showOnPortfolio": true, "showOnResume": true, "order": 3 },
+  { "id": "4", "name": "Face Recognition & OCR", "level": 88, "category": "Computer Vision & AI", "icon": "", "isVisible": true, "showOnPortfolio": true, "showOnResume": true, "order": 4 },
+  { "id": "5", "name": "Python", "level": 92, "category": "Languages", "icon": "", "isVisible": true, "showOnPortfolio": true, "showOnResume": true, "order": 5 },
+  { "id": "6", "name": "Java & Spring Boot", "level": 88, "category": "Backend", "icon": "", "isVisible": true, "showOnPortfolio": true, "showOnResume": true, "order": 6 },
+  { "id": "7", "name": "JavaScript / TypeScript", "level": 92, "category": "Languages", "icon": "", "isVisible": true, "showOnPortfolio": true, "showOnResume": true, "order": 7 },
+  { "id": "8", "name": "React.js & Next.js", "level": 92, "category": "Frontend", "icon": "", "isVisible": true, "showOnPortfolio": true, "showOnResume": true, "order": 8 },
+  { "id": "9", "name": "Node.js & FastAPI", "level": 90, "category": "Backend", "icon": "", "isVisible": true, "showOnPortfolio": true, "showOnResume": true, "order": 9 },
+  { "id": "10", "name": "PostgreSQL (pgvector)", "level": 90, "category": "Databases", "icon": "", "isVisible": true, "showOnPortfolio": true, "showOnResume": true, "order": 10 },
+  { "id": "11", "name": "AWS (ECS, RDS, S3)", "level": 85, "category": "Cloud", "icon": "", "isVisible": true, "showOnPortfolio": true, "showOnResume": true, "order": 11 },
+  { "id": "12", "name": "Docker", "level": 88, "category": "Tools", "icon": "", "isVisible": true, "showOnPortfolio": true, "showOnResume": true, "order": 12 }
+]

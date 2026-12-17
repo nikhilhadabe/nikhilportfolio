@@ -1,0 +1,38 @@
+# Task: AI-Powered Futuristic Portfolio Platform Implementation
+
+- [x] Project Initialization & Architecture Setup
+- [x] Domain Layer Implementation
+- [x] Data Layer Implementation
+- [x] Application Layer (Services)
+- [x] API Layer (GraphQL Gateway)
+- [x] Smart Environment Switch (Local/Prod)
+    - [x] Implement Mock Data Services for Local Mode
+    - [x] Setup Environment Switcher Logic (Env vs. Mock)
+    - [x] Update Documentation with Smart Switch Guide
+- [x] Advanced Frontend UI/UX & Design System
+    - [x] Build Advanced Three.js Shader Hero Experience
+    - [x] Implement GSAP Scroll Storytelling & Parallax
+    - [x] Build Case Study Project UI with Hover Distortion
+    - [x] Implement Advanced Theme Engine (Glow Sliders, Palette Switcher)
+- [x] Admin Dashboard (Presentation Layer)
+    - [x] Dark Theme Overhaul
+    - [x] Integrate Seed Data (Projects, Blog, Settings)
+- [x] Real-time & Advanced Features
+    - [x] Real MongoDB & Auth Integration (JWT)
+    - [x] Admin Form GraphQL Wiring (Save/Delete/Uploads)
+    - [x] AI Chatbot UI & Resume Generator Integrations
+    - [x] Socket.io WebSocket Server (Notifications)
+    - [x] GitHub API Integration (Stats & Graph)
+    - [x] PDF Generation (`react-pdf`)
+- [x] Polishing & DevOps
+    - [x] Remove Frontend Theme Panel (Move logic to Admin)
+    - [x] PWA setup (Manifest & Service Workers)
+    - [x] Docker Compose (Full Monorepo)
+    - [x] GitHub Actions CI/CD Pipeline
+- [x] Phase 9: Final Stability & Polish
+    - [x] Fix Resume Builder Immutability TypeError
+    - [x] Implement Full-Screen Blog Details Modal
+    - [x] Launch Dedicated Notification Center
+    - [x] Clean Skill-Only UI for Resume & PDF
+- [x] Documentation & Project Handover
+- [x] Final Stability Fixes (Turbopack vs Webpack, Schema Cleanup)

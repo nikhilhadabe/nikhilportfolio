@@ -1,0 +1,23 @@
+{
+    "snyk.advanced.autoSelectOrganization": true,
+    "files.exclude": {
+        "**/node_modules": true
+    },
+    "search.exclude": {
+        "**/node_modules": true,
+        "**/.next": true
+    },
+    "files.watcherExclude": {
+        "**/node_modules/**": true,
+        "**/.next/**": true
+    },
+    "cSpell.words": [
+        "drei",
+        "gsap"
+    ],
+    "cSpell.ignorePaths": [
+        "**/node_modules/**",
+        "**/.next/**"
+    ],
+    "js/ts.tsserver.experimental.enableProjectDiagnostics": false
+}

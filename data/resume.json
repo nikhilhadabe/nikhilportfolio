@@ -1,0 +1,277 @@
+{
+  "id": "res-1",
+  "userId": "user-1",
+  "objective": "Gen AI Developer with 2 years of experience building AI-powered applications and full-stack platforms. Built multi-tenant computer-vision services for people, vehicle, face and number-plate recognition, an offline AI photo-processing desktop app, and booking, fintech and manufacturing platforms. Strong in backend and API design, payment and third-party integrations, database design and AWS deployment, with hands-on use of LLMs, prompt engineering and AI-assisted development tools to deliver faster without compromising code quality.",
+  "experienceTitle": "Work Experience",
+  "educationTitle": "Education",
+  "skillsTitle": "Technical Capabilities",
+  "education": [
+    {
+      "__typename": "Education",
+      "institution": "Prof. Ramkrishna More Arts, Commerce & Science College, Pune",
+      "degree": "Master of Computer Science (CGPA: 8.26, Grade A)",
+      "year": "Graduated 2026"
+    },
+    {
+      "__typename": "Education",
+      "institution": "MITACSC College, Pune",
+      "degree": "Bachelor of Computer Science (CGPA: 8.4, Grade A)",
+      "year": "Graduated 2024"
+    }
+  ],
+  "experience": [
+    {
+      "__typename": "Experience",
+      "company": "Noventis Pvt Ltd., Pune",
+      "role": "Gen AI Developer",
+      "duration": "Dec 2025 – Present",
+      "description": "• Developing scalable web applications and CMS platforms using React.js and Node.js\n• Building and integrating REST APIs for dynamic, content-driven systems\n• Implementing SEO optimization and performance improvements\n• Leveraging AI coding assistants (Cursor, Antigravity, GitHub Copilot) and prompt engineering to accelerate development and improve code quality\n• Building AI-powered computer vision services (people, vehicle, face and number-plate recognition) using Python, FastAPI and ONNX Runtime\n• Deploying and managing services"
+    }
+  ],
+  "skills": [
+    {
+      "__typename": "Skill",
+      "id": "1",
+      "name": "LLMs & RAG",
+      "level": 92,
+      "category": "Generative AI",
+      "icon": "",
+      "isVisible": true,
+      "order": 1
+    },
+    {
+      "__typename": "Skill",
+      "id": "2",
+      "name": "Prompt Engineering",
+      "level": 95,
+      "category": "Generative AI",
+      "icon": "",
+      "isVisible": true,
+      "order": 2
+    },
+    {
+      "__typename": "Skill",
+      "id": "3",
+      "name": "YOLO & ONNX Runtime",
+      "level": 90,
+      "category": "Computer Vision & AI",
+      "icon": "",
+      "isVisible": true,
+      "order": 3
+    },
+    {
+      "__typename": "Skill",
+      "id": "4",
+      "name": "Face Recognition & OCR",
+      "level": 88,
+      "category": "Computer Vision & AI",
+      "icon": "",
+      "isVisible": true,
+      "order": 4
+    },
+    {
+      "__typename": "Skill",
+      "id": "5",
+      "name": "Python",
+      "level": 92,
+      "category": "Languages",
+      "icon": "",
+      "isVisible": true,
+      "order": 5
+    },
+    {
+      "__typename": "Skill",
+      "id": "6",
+      "name": "Java & Spring Boot",
+      "level": 88,
+      "category": "Backend",
+      "icon": "",
+      "isVisible": true,
+      "order": 6
+    },
+    {
+      "__typename": "Skill",
+      "id": "7",
+      "name": "JavaScript / TypeScript",
+      "level": 92,
+      "category": "Languages",
+      "icon": "",
+      "isVisible": true,
+      "order": 7
+    },
+    {
+      "__typename": "Skill",
+      "id": "8",
+      "name": "React.js & Next.js",
+      "level": 92,
+      "category": "Frontend",
+      "icon": "",
+      "isVisible": true,
+      "order": 8
+    },
+    {
+      "__typename": "Skill",
+      "id": "9",
+      "name": "Node.js & FastAPI",
+      "level": 90,
+      "category": "Backend",
+      "icon": "",
+      "isVisible": true,
+      "order": 9
+    },
+    {
+      "__typename": "Skill",
+      "id": "10",
+      "name": "PostgreSQL (pgvector)",
+      "level": 90,
+      "category": "Databases",
+      "icon": "",
+      "isVisible": true,
+      "order": 10
+    },
+    {
+      "__typename": "Skill",
+      "id": "11",
+      "name": "AWS (ECS, RDS, S3)",
+      "level": 85,
+      "category": "Cloud",
+      "icon": "",
+      "isVisible": true,
+      "order": 11
+    },
+    {
+      "__typename": "Skill",
+      "id": "12",
+      "name": "Docker",
+      "level": 88,
+      "category": "Tools",
+      "icon": "",
+      "isVisible": true,
+      "order": 12
+    }
+  ],
+  "projects": [
+    {
+      "id": "1",
+      "title": "Luxury Villa & Hotel Booking Platform",
+      "description": "A luxury villa and hotel booking platform that works as an online travel agency for guests and a property-management system for owners and operators, with channel-manager integration that keeps availability in sync across partner sites.",
+      "content": "Channel Manager Integration: Inbound availability, rate and inventory endpoints and a Channex Open Channel adapter, with HMAC-signed outbound reservation webhooks, exponential-backoff retries and a sync audit log.\nBooking Integrity: Row-level locking, distributed locks and idempotency keys to prevent double bookings and duplicate charges.\nPayments & Finance: Razorpay advance and pay-at-property payments with signature-verified webhooks and refunds, GST, commission and owner-payout calculations, and a live Google Sheets accounting sync.\nSearch & Guest Experience: CMS-managed listings with interactive Google Map markers, location search and map-based filtering; OTP login, WhatsApp and email confirmations with PDF vouchers and GST invoices.\nMarketing Attribution: Server-side Meta Conversions API tracking with hashed user data, deduplicated against the browser pixel.\nAdmin & Owner Portals: Role-based access for super admins, property owners and staff, with owners scoped to their own properties.\nCloud Deployment: Containerised on AWS with Terraform and CI/CD, secrets in AWS Secrets Manager, and Socket.IO real-time alerts.",
+      "techStack": [
+        "React.js",
+        "Node.js (Express)",
+        "PostgreSQL",
+        "Redis",
+        "Socket.IO",
+        "AWS (ECS Fargate, RDS, S3, CloudFront, Secrets Manager)",
+        "Terraform",
+        "Razorpay",
+        "MSG91",
+        "WhatsApp Cloud API",
+        "Meta CAPI",
+        "Google Sheets API",
+        "Google Maps API",
+        "SMTP",
+        "Channex",
+        "ChannelManager India",
+        "AsiaTech"
+      ],
+      "category": "work",
+      "isFeatured": true,
+      "status": "Completed",
+      "createdAt": "2026-01-15T00:00:00.000Z"
+    },
+    {
+      "id": "2",
+      "title": "AI Real Estate HDR Editor – Offline Desktop HDR Photo Studio",
+      "description": "A 100% offline desktop application for real-estate photographers that merges bracketed RAW exposures into natural HDR images with no cloud uploads, running on macOS (Apple Silicon) and Windows (NVIDIA CUDA).",
+      "content": "9-Stage Processing Pipeline: EXIF bracket grouping, sub-pixel alignment, optical-flow ghost removal, window segmentation, exposure fusion, window-view merge, dual-zone colour balance, noise control and automatic keystone correction.\nAI Window Masking: Fast and Ultra modes using YOLOv8-seg with SAM 2 refinement, plus a physics-based radiometric segmenter with a GrabCut fallback when model weights are missing.\nStyle Memory: k-NN model that learns a photographer's slider habits from room features and suggests settings for similar rooms.\nRAW Ingestion & Export: LibRaw decoding (ARW, CR3, NEF, RAF, DNG) with 4:4:4 JPEG and 16-bit TIFF export and ICC profiles.\nEditor & Reliability: Before / after split view, adjustment sliders, per-stage toggles with timing and mask tools, backed by a socket-level offline guard, VRAM budgeting and 86 automated tests.",
+      "techStack": [
+        "Python",
+        "PyQt6",
+        "PyTorch (CUDA / Apple MPS)",
+        "YOLOv8-seg",
+        "SAM 2",
+        "OpenCV",
+        "rawpy / LibRaw",
+        "scikit-learn",
+        "SQLite",
+        "PyInstaller"
+      ],
+      "category": "work",
+      "isFeatured": true,
+      "status": "Completed",
+      "createdAt": "2026-02-01T00:00:00.000Z"
+    },
+    {
+      "id": "3",
+      "title": "Multi-Tenant AI Video Analytics Platform",
+      "description": "A GPU-server platform that analyses live camera streams to recognise people, vehicles, faces and number plates, and raises alerts for block-listed and watch-listed subjects. Runs as a shared hosted service for many organisations or on premises for one.",
+      "content": "Recognition Pipeline: Detection, tracking, face matching (pgvector) and multi-frame plate reading with Indian registration grammar, producing allow / block / unverified decisions with evidence crops.\nMulti-Tenant Isolation: Per-organisation data separation using ORM filtering, PostgreSQL row-level security, composite foreign keys and organisation-scoped storage, with Owner / Operator / Trainer roles.\nSecure Camera Egress: Validating proxy and RTSP relay that block access to private networks, protecting the server from SSRF-style misuse.\nModel Registry & Training: Versioned ONNX models with hot-swap and rollback, plus fine-tuning on an organisation's own footage with validation checks before activation.\nGPU Scheduling: Fair-share inference per organisation and a per-frame budget for face and plate models, so many cameras share one GPU without starving each other.\nLive Video & Alerts: Server-annotated video streamed to the React console over a single WebSocket, with de-duplicated alerts and email notifications.",
+      "techStack": [
+        "Python",
+        "FastAPI",
+        "YOLO",
+        "ONNX Runtime",
+        "SCRFD/ArcFace",
+        "PP-OCR",
+        "ByteTrack",
+        "PostgreSQL 16 + pgvector",
+        "React",
+        "WebSocket",
+        "FFmpeg",
+        "Docker",
+        "nginx"
+      ],
+      "category": "work",
+      "isFeatured": true,
+      "status": "Completed",
+      "createdAt": "2026-03-01T00:00:00.000Z"
+    },
+    {
+      "id": "4",
+      "title": "Credit Score & Dispute Management Platform (Fintech)",
+      "description": "A fintech platform where Indian consumers fetch their TransUnion CIBIL score and report, understand credit factors, simulate score changes and dispute errors, with an admin back office for operations and compliance.",
+      "content": "Bureau Integration: SurePass (TransUnion CIBIL) and CRIF Highmark behind Strategy and Factory patterns, with a resilient HTTP client using exponential backoff and jitter.\nCost Controls: One free lifetime fetch, a 45-day refresh cooldown, subscription checks through a custom AOP annotation, cached report PDFs and a Spring Batch nightly refresh for paying subscribers.\nCredit Tools: Credit-factor breakdown, score simulator, EMI calculator and a dispute workflow with evidence uploads and status tracking.\nBilling & Notifications: Razorpay AutoPay subscription plans with SMS, WhatsApp and email alerts.\nSecurity & Data: JWT access and refresh tokens, AES-256 encryption of PAN data, 34 Flyway migrations, and Java 21 virtual threads for concurrent external API calls.",
+      "techStack": [
+        "Java 21",
+        "Spring Boot 3 (Security, Batch, JPA, AOP)",
+        "PostgreSQL 16",
+        "Flyway",
+        "Next.js",
+        "Tailwind CSS",
+        "Docker",
+        "nginx",
+        "SurePass (TransUnion CIBIL)",
+        "CRIF Highmark",
+        "Razorpay",
+        "BharatPe",
+        "SMS / WhatsApp / SMTP"
+      ],
+      "category": "work",
+      "isFeatured": false,
+      "status": "Completed",
+      "createdAt": "2025-11-01T00:00:00.000Z"
+    },
+    {
+      "id": "5",
+      "title": "Multi-Tenant Manufacturing ERP for Heavy Engineering",
+      "description": "A multi-tenant SaaS ERP for engineer-to-order steel fabrication in which every drawing revision, material, purchase, work order, inspection, dispatch and invoice traces back to a customer Sales Order.",
+      "content": "Engineering & Planning: BOM revisions with part-level deltas, gross-to-net MRP, RFQ comparison and purchase orders.\nMaterial & Quality Traceability: Two-phase goods receipt with mill heat-number and test-certificate checks, plus welding qualification and NDT records.\nCosting & Statutory Compliance: Actual job costing, GST invoices with e-Invoice and e-Way Bill payloads, job-work tracking, three-way invoice matching with TDS and payroll.\nArchitecture: Clean layered design with a pure-TypeScript domain package and shared Zod contracts; Decimal arithmetic for money and quantities.\nSecurity & Quality: 432-permission RBAC across five scopes, multi-level approvals, optimistic locking, gapless document numbering and 4,700+ automated tests.",
+      "techStack": [
+        "TypeScript",
+        "Node.js (Express)",
+        "React",
+        "Prisma",
+        "MySQL",
+        "Redis + BullMQ",
+        "S3-compatible storage",
+        "Zod",
+        "Tailwind CSS"
+      ],
+      "category": "work",
+      "isFeatured": false,
+      "status": "Completed",
+      "createdAt": "2025-09-01T00:00:00.000Z"
+    }
+  ]
+}

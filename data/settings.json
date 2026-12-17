@@ -1,0 +1,17 @@
+{
+  "brandColorPrimary": "#0284c7",
+  "brandColorSecondary": "#0f172a",
+  "brandColorAccent": "#0ea5e9",
+  "brandColorSurface": "#ffffff",
+  "adminName": "NIKHIL HADBE",
+  "adminBio": "Gen AI Developer building multi-tenant computer-vision services, offline AI desktop apps, and scalable full-stack platforms.",
+  "profileImage": "/uploads/nikhil-profile.png",
+  "githubUrl": "https://github.com/nikhilhadabe",
+  "linkedinUrl": "https://linkedin.com/in/nikhilhadabe",
+  "twitterUrl": "https://twitter.com/nikhilhadabe",
+  "instagramUrl": "https://instagram.com/nikhilhadabe",
+  "facebookUrl": "https://facebook.com/nikhilhadabe",
+  "aboutMeImages": [
+    "http://localhost:4000/uploads/1774700789170-IMG-20260313-WA0000.jpg"
+  ]
+}

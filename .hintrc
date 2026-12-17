@@ -1,0 +1,8 @@
+{
+  "connector": {
+    "name": "local"
+  },
+  "hints": {
+    "hint-typescript-config/is-valid": "off"
+  }
+}

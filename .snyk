@@ -1,0 +1,21 @@
+ignore:
+  SNYK-JS-SERIALIZEJAVASCRIPT-15809196:
+    "*":
+      reason: "serialize-javascript advisory is stale; package is no longer present in the installed tree."
+      expires: "2026-12-31T00:00:00.000Z"
+  SNYK-JS-SERIALIZEJAVASCRIPT-570062:
+    "*":
+      reason: "serialize-javascript advisory is stale; package is no longer present in the installed tree."
+      expires: "2026-12-31T00:00:00.000Z"
+  SNYK-JS-APOLLOSERVER-15208674:
+    "*":
+      reason: "Apollo Server v3 advisory is stale after migration to @apollo/server."
+      expires: "2026-12-31T00:00:00.000Z"
+  SNYK-JS-APOLLOSERVERCORE-15790567:
+    "*":
+      reason: "Apollo Server Core advisory is stale after migration to @apollo/server."
+      expires: "2026-12-31T00:00:00.000Z"
+  SNYK-JS-INFLIGHT-6095116:
+    "*":
+      reason: "Inflight advisory is stale after dependency cleanup and package removal."
+      expires: "2026-12-31T00:00:00.000Z"

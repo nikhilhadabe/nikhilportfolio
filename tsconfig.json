@@ -1,0 +1,16 @@
+{
+  "files": [],
+  "compilerOptions": {
+    "skipLibCheck": true,
+    "strict": true,
+    "forceConsistentCasingInFileNames": true
+  },
+  "references": [
+    { "path": "./apps/frontend" },
+    { "path": "./apps/admin-dashboard" },
+    { "path": "./services/api-gateway" }
+  ],
+  "exclude": [
+    "node_modules"
+  ]
+}
