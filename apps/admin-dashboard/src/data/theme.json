@@ -1,0 +1,29 @@
+{
+  "name": "Default Dark",
+  "mode": "dark",
+  "tokens": {
+    "primary": "#00f3ff",
+    "secondary": "#bc13fe",
+    "accent": "#06b6d4",
+    "background": "#000000",
+    "surface": "#0a0a0b",
+    "surfaceHover": "#111113",
+    "textPrimary": "#ffffff",
+    "textSecondary": "#9ca3af",
+    "border": "rgba(255,255,255,0.1)",
+    "success": "#4ade80",
+    "warning": "#fbbf24",
+    "error": "#ef4444",
+    "gradientFrom": "#00f3ff",
+    "gradientTo": "#bc13fe",
+    "glowPrimary": "rgba(0,243,255,0.2)",
+    "glowSecondary": "rgba(188,19,254,0.2)",
+    "navbarBg": "rgba(0,0,0,0.8)",
+    "cardBg": "rgba(255,255,255,0.02)",
+    "inputBg": "rgba(0,0,0,0.4)",
+    "buttonBg": "#00f3ff",
+    "buttonText": "#000000",
+    "buttonHover": "#06b6d4"
+  },
+  "updatedAt": "2026-03-31T09:09:35.520Z"
+}

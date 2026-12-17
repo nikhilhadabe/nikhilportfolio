@@ -101,6 +101,10 @@ export function TopNav() {
   const profileImage = settingsData?.settings?.profileImage;
 
   useEffect(() => {
+    if (typeof window === "undefined" || window.location.hostname !== "localhost") {
+      return;
+    }
+
     const socket = io("http://localhost:4000", {
       transports: ["websocket"],
     });

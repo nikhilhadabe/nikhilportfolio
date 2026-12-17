@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { motion } from "framer-motion";
 import Cookies from "js-cookie";
 import { Lock, Mail, Loader2, ShieldCheck, ChevronRight } from "lucide-react";
+import { resolveAdminGraphqlUri } from "@/lib/apollo-client";
 
 export default function LoginPage() {
   const [email, setEmail] = useState("");
@@ -19,7 +20,7 @@ export default function LoginPage() {
     setError("");
 
     try {
-      const res = await fetch("http://localhost:4000/graphql", {
+      const res = await fetch(resolveAdminGraphqlUri(), {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
